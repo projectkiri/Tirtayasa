@@ -23,6 +23,15 @@ function CicaheumLedengProtocol(apikey, errorHandler) {
 			}
 		});
 	};
+  this.boardTrip = function(data, successHandler) {
+    $.ajax({
+      url: HANDLE_URL,
+      type: "POST",
+      data: $.extend({ mode: "boardtrip", version: "3", apikey: apikey }, data),
+      success: function(result) { successHandler(result); },
+      error: function() { errorHandler(); }
+    });
+  };
 	this.findRoute = function(start, finish, locale, successHandler) {
 		$.ajax({
 			url: HANDLE_URL,

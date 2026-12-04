@@ -199,6 +199,48 @@ class Dev extends BaseController {
         }
     }
 
+    /**
+     * Driver verification panel. Route admins (privilegeRoute = 1) approve or
+     * reject driver sign-ups here, since the public /driver/register endpoint
+     * has no automated phone verification.
+     */
+    public function drivers($action = 'list') {
+        $admin = $this->_requireRouteAdmin();
+        if (!$admin) {
+            return redirect()->to('/dev');
+        }
+        try {
+            if ($action === 'approve' || $action === 'reject') {
+                $driverId = intval($this->request->getGet('driverId'));
+                $newStatus = $action === 'approve' ? 'approved' : 'rejected';
+                model('DriverModel')->setDriverStatus($driverId, $newStatus);
+                session()->set('message', 'Driver #' . $driverId . ' set to ' . $newStatus);
+                return redirect()->to('dev/drivers');
+            }
+            $drivers = model('DriverModel')->getDriversByStatus(null);
+            return view('dev/drivers_list', array('drivers' => $drivers));
+        } catch (\Exception $e) {
+            session()->set('message', $e->getMessage());
+            return redirect()->to('dev');
+        }
+    }
+
+    /**
+     * Ensures a logged-in user with route-admin privilege. Returns the user row,
+     * or null after issuing a redirect when not allowed.
+     */
+    private function _requireRouteAdmin() {
+        if (!session()->has('email')) {
+            return null;
+        }
+        $user = $this->db->table('users')->where(array('email' => session()->get('email')))->get()->getRow();
+        if (!$user || intval($user->privilegeRoute) !== 1) {
+            session()->set('message', 'You do not have permission to manage drivers.');
+            return null;
+        }
+        return $user;
+    }
+
     // TODO unify with Mainpage->_getValidatedLocale()
     private function _getValidatedLocale($locale) {
         if (is_null($locale) || !isset(config('Tirtayasa')->languages[$locale])) {
