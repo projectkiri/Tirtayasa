@@ -22,6 +22,9 @@ class Api extends BaseController {
                     throw new \Exception('501 This mode is no longer supported.');
                 case 'nearbytransports':
                     return $this->_nearbytransports($version, $apikey);
+                case 'boardtrip':
+                    $this->_boardtrip();
+                    break;
                 default:
                     throw new \Exception('400 Mode not understood: ' . $mode);
             }
@@ -176,7 +179,12 @@ class Api extends BaseController {
                     }
                 }
                 if (!is_null($humanreadable)) {
-                    $route_output[] = array($means, $means_detail, $points, $humanreadable, $booking_url);
+                    // Indices 5 & 6 carry the humanized names of THIS segment's own
+                    // endpoints (e.g. the boarding/alighting street for a transit leg),
+                    // so a driver only sees the part of the journey on their trayek,
+                    // not the rider's full origin-destination. Appended at the end to
+                    // stay backwards-compatible with older clients that read [0..4].
+                    $route_output[] = array($means, $means_detail, $points, $humanreadable, $booking_url, $humanized_from, $humanized_to);
                 }
             }
             $routing_result['steps'] = $route_output;
@@ -297,6 +305,47 @@ class Api extends BaseController {
         } else {
             throw new \Exception("400 Nearby transit is not supported in version 1. Use higher version");
         }
+    }
+
+    public function _boardtrip() {
+        $passengerName = $this->request->getPost('passenger_name');
+        $passengerCount = intval($this->request->getPost('passenger_count')) ?: 1;
+        $trackTypeId = $this->request->getPost('track_type_id');
+        $trackId = $this->request->getPost('track_id');
+        $pickupLat = $this->request->getPost('pickup_lat');
+        $pickupLng = $this->request->getPost('pickup_lng');
+        $pickupName = $this->request->getPost('pickup_name');
+        $dropoffLat = $this->request->getPost('dropoff_lat');
+        $dropoffLng = $this->request->getPost('dropoff_lng');
+        $dropoffName = $this->request->getPost('dropoff_name');
+
+        if (empty($passengerName) || empty($trackTypeId) || empty($trackId) || empty($pickupLat) || empty($dropoffLat)) {
+            throw new \Exception('400 Missing required fields');
+        }
+
+        $tripId = model('DriverModel')->addTrip(array(
+            'trackTypeId' => $trackTypeId,
+            'trackId' => $trackId,
+            'passengerName' => $passengerName,
+            'passengerCount' => $passengerCount,
+            'pickupLat' => $pickupLat,
+            'pickupLng' => $pickupLng,
+            'pickupName' => $pickupName ?: "$pickupLat, $pickupLng",
+            'dropoffLat' => $dropoffLat,
+            'dropoffLng' => $dropoffLng,
+            'dropoffName' => $dropoffName ?: "$dropoffLat, $dropoffLng",
+        ));
+
+        return model('ApiModel')->outputJson(array(
+            'status' => 'ok',
+            'tripId' => $tripId,
+            'price' => model('DriverModel')->formatPrice(
+                model('DriverModel')->calculatePrice(
+                    model('DriverModel')->calculateDistance($pickupLat, $pickupLng, $dropoffLat, $dropoffLng),
+                    $passengerCount
+                )
+            ),
+        ));
     }
 }
 
