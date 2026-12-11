@@ -35,4 +35,13 @@ return [
     'Walk slightly at' => 'Walk slightly at %street.',
     'your destination' => 'your destination',
     'your starting point' => 'your starting point',
+    'Board' => 'Board',
+    'Board title' => 'Board This Transport',
+    'Board name label' => 'Your Name',
+    'Board count label' => 'Number of Passengers',
+    'Board confirm' => 'Confirm Boarding',
+    'Board name required' => 'Please enter your name',
+    'Board success' => 'Boarding confirmed! The driver will see your trip.',
+    'Board failed' => 'Failed to register boarding. Please try again.',
+    'Cancel' => 'Cancel',
 ];

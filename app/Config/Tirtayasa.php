@@ -56,6 +56,16 @@ class Tirtayasa extends BaseConfig {
     );
 
     public $searchplace_maxresult = 10;
+
+    // Driver pricing (in IDR)
+    public $driver_base_fare = 5000;   // Tarif dasar per penumpang
+    public $driver_per_km_rate = 2000; // Tarif per km per penumpang
+
+    // Auto trip-status proximity thresholds, based on the driver's GPS (in km).
+    // Generous defaults to tolerate GPS inaccuracy; the driver can always override manually.
+    public $driver_pickup_radius_km = 0.2;  // Within this radius of pickup -> trip becomes "onboard"
+    public $driver_dropoff_radius_km = 0.3; // Within this radius of dropoff -> trip becomes "completed"
+
     public $speed_walk = 5; // km/h
     public $url_geocode = 'https://maps.googleapis.com/maps/api/geocode/json';
     public $url_searchplace = 'https://maps.googleapis.com/maps/api/place/findplacefromtext/json';
