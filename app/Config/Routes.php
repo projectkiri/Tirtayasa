@@ -6,6 +6,7 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'Mainpage::index');
 $routes->get('/mainpage/js/(:segment)', 'Mainpage::js/$1');
 $routes->get('/api', 'Api::index');
+$routes->post('/api', 'Api::index');
 $routes->get('/dev', 'Dev::index');
 $routes->post('/dev/auth', 'Dev::auth');
 $routes->get('/dev/logout', 'Dev::logout');
