@@ -366,7 +366,7 @@ $(document).ready(function () {
             + 'data-dropoff="' + dropoffCoord + '" '
             + 'data-pickup-name="' + encodeURIComponent(segPickupName) + '" '
             + 'data-dropoff-name="' + encodeURIComponent(segDropoffName) + '"'
-            + '><?=$this->lang->line("Board")?></button>';
+            + '><?=lang("Board")?></button>';
         }
 				resultHTML2 += '</td></tr>';
 			});
@@ -582,7 +582,7 @@ $(document).ready(function () {
     var name = $('#board_passenger_name').val().trim();
     var count = parseInt($('#board_passenger_count').val()) || 1;
     if (!name) {
-      alert('<?=$this->lang->line("Board name required")?>');
+      alert('<?=lang("Board name required")?>');
       return;
     }
     $(this).prop('disabled', true).text('...');
@@ -599,13 +599,13 @@ $(document).ready(function () {
       dropoff_name: $('#board_dropoff_name').val()
     }, function(result) {
       $('#boardModal').modal('hide');
-      $('#boardSubmit').prop('disabled', false).text('<?=$this->lang->line("Board confirm")?>');
+      $('#boardSubmit').prop('disabled', false).text('<?=lang("Board confirm")?>');
       $('#board_passenger_name').val('');
       $('#board_passenger_count').val('1');
       if (result.status === 'ok') {
-        showAlert('<?=$this->lang->line("Board success")?> (' + result.price + ')', 'success');
+        showAlert('<?=lang("Board success")?> (' + result.price + ')', 'success');
       } else {
-        showAlert('<?=$this->lang->line("Board failed")?>', 'alert');
+        showAlert('<?=lang("Board failed")?>', 'alert');
       }
     });
   });
