@@ -23,8 +23,7 @@ class Api extends BaseController {
                 case 'nearbytransports':
                     return $this->_nearbytransports($version, $apikey);
                 case 'boardtrip':
-                    $this->_boardtrip();
-                    break;
+                    return $this->_boardtrip();
                 default:
                     throw new \Exception('400 Mode not understood: ' . $mode);
             }

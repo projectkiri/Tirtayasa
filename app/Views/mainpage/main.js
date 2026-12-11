@@ -9,7 +9,7 @@ var map_component_ids = [];
 $(document).ready(function () {
 	var protocol = new CicaheumLedengProtocol(<?=json_encode(config('Credentials')->cicaheumledeng_key)?>, function (message) {
 		clearSecondaryAlerts();
-		showAlert('<?=lang("Tirtayasa.Tirtayasa.Connection problem")?>', 'alert');
+		showAlert('<?=lang("Tirtayasa.Connection problem")?>', 'alert');
 	});
 
 	var map = new mapboxgl.Map({
@@ -78,7 +78,7 @@ $(document).ready(function () {
 		});
 		placeSelect.change(function () {
 			clearAlerts();
-			showAlert('<img src="images/loading.gif" alt="... "/> ' + '<?=lang("Tirtayasa.Tirtayasa.Please wait")?>...', 'secondary');
+			showAlert('<img src="images/loading.gif" alt="... "/> ' + '<?=lang("Tirtayasa.Please wait")?>...', 'secondary');
 			coordinates[sfValue] = $(this).val();
 			checkCoordinatesThenRoute(coordinates);
 		});
@@ -150,7 +150,7 @@ $(document).ready(function () {
 	 					showRoutingResults(results);
 	 				} else {
 	 					clearSecondaryAlerts();
-	 					showAlert('<?=lang("Tirtayasa.Tirtayasa.Connection problem")?>', 'alert');
+	 					showAlert('<?=lang("Tirtayasa.Connection problem")?>', 'alert');
 	 				}
 	 			});
 	 	}
@@ -213,13 +213,13 @@ $(document).ready(function () {
 			}
 		});
 		if (cancel) {
-			showAlert('<?=lang("Tirtayasa.Tirtayasa.Fill both")?>', 'alert');
+			showAlert('<?=lang("Tirtayasa.Fill both")?>', 'alert');
 			return;
 		}
 
 		clearAlerts();
 		clearRoutingResultsOnTable();
-		showAlert('<img src="images/loading.gif" alt="... "/> ' + '<?=lang("Tirtayasa.Tirtayasa.Please wait")?>...', 'secondary');
+		showAlert('<img src="images/loading.gif" alt="... "/> ' + '<?=lang("Tirtayasa.Please wait")?>...', 'secondary');
 
 		var completedLatLon = 0;
 		$.each(['start', 'finish'], function (sfIndex, sfValue) {
@@ -255,12 +255,12 @@ $(document).ready(function () {
 									} else {
 										clearSecondaryAlerts();
 										clearRoutingResultsOnMap();
-										showAlert(placeInput.val() + ' <?=lang("Tirtayasa.Tirtayasa.not found")?>', 'alert');
+										showAlert(placeInput.val() + ' <?=lang("Tirtayasa.not found")?>', 'alert');
 									}
 								} else {
 									clearSecondaryAlerts();
 									clearRoutingResultsOnMap();
-									showAlert('<?=lang("Tirtayasa.Tirtayasa.Connection problem")?>', 'alert');
+									showAlert('<?=lang("Tirtayasa.Connection problem")?>', 'alert');
 								}
 							});
 					} else {
@@ -336,14 +336,14 @@ $(document).ready(function () {
 		clearRoutingResultsOnTable();
 		clearSecondaryAlerts();
 		var kiriURL = encodeURIComponent('<?= base_url() ?>?start=' + encodeURIComponent($('#startInput').val()) + '&finish=' + encodeURIComponent($('#finishInput').val()) + '&region=' + region);
-		var kiriMessage = encodeURIComponent('<?=lang("Tirtayasa.Tirtayasa.I take public transport")?>'.replace('%finish%', $('#finishInput').val()).replace('%start%', $('#startInput').val()));
+		var kiriMessage = encodeURIComponent('<?=lang("Tirtayasa.I take public transport")?>'.replace('%finish%', $('#finishInput').val()).replace('%start%', $('#startInput').val()));
 		var sectionContainer = $('<div></div>');
 		var temp1 = $('<ul class="nav nav-tabs" role="tablist"></ul>');
 		var temp2 = $('<div class="tab-content"></div>');
 		$('#routingresults').append(sectionContainer);
 		$.each(results.routingresults, function(resultIndex, result) {
 			var resultHTML1 = resultIndex === 0 ? '<li><a class="nav-link active active-tabs ' : '<li><a class="nav-link ';
-			resultHTML1 += 'text-decoration-none" data-toggle="tab" href="#panel1-' + (resultIndex + 1) + '" role="tab">' + (result.traveltime === null ? '<?=lang("Tirtayasa.Tirtayasa.Oops")?>' : result.traveltime) + '</a></li>';
+			resultHTML1 += 'text-decoration-none" data-toggle="tab" href="#panel1-' + (resultIndex + 1) + '" role="tab">' + (result.traveltime === null ? '<?=lang("Tirtayasa.Oops")?>' : result.traveltime) + '</a></li>';
 			var resultHTML2 = '<div id="panel1-' + (resultIndex + 1) + '"';
 			resultHTML2 += resultIndex === 0 ? ' class="tab-pane active" role="tabpanel"><table class="table-striped">' : ' class="x tab-pane" role="tabpanel"><table class="table-striped">';
 			$.each(result.steps, function (stepIndex, step) {
