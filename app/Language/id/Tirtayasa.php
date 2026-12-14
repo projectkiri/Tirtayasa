@@ -33,4 +33,13 @@ return [
     'Walk slightly at' => 'Jalan sedikit di %street.',
     'your destination' => 'lokasi mulai Anda',
     'your starting point' => 'tujuan akhir Anda',
+    'Board' => 'Naik',
+    'Board title' => 'Naik Angkutan Ini',
+    'Board name label' => 'Nama Anda',
+    'Board count label' => 'Jumlah Penumpang',
+    'Board confirm' => 'Konfirmasi Naik',
+    'Board name required' => 'Masukkan nama Anda',
+    'Board success' => 'Berhasil! Driver akan melihat trip Anda.',
+    'Board failed' => 'Gagal mendaftar. Silakan coba lagi.',
+    'Cancel' => 'Batal',
 ];
